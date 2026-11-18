@@ -10,21 +10,17 @@
 - Different approaches to solve comb2:
     - The one I first used: Use two while loops and simulate a number with two digits
     using chars (when the char representing the last digit is greater than '9' I
-    increment the char representing the first digit by 1, and reset the last to '0');
-    - Four while loops (one for each digit, d1, d2, d3, d4);
-    - Use two ints to represent the numbers instead of four chars;
-    - One loop + explicit state transition (as in the first comb exercise);
-    - Generate a combination by index.
+    increment the char representing the first digit by 1, and reset the last to '0')
+    - Four while loops (one for each digit, d1, d2, d3, d4)
+    - Use two ints to represent the numbers instead of four chars
+    - One loop + explicit state transition (as in the first comb exercise)
+    - Generate a combination by index
 - How to verify if two numbers being represented as a sequence of chars (each char
-being one digit) are equal, greater than, or less than each other.
+being one digit) are equal, greater than, or less than each other
 
 - Make a putnbr that supports output in other numerical bases
 
-- Reimplement combn using different comb representations and generation methods.
-
-### c01
-
-...
+- Reimplement combn using different comb representations and generation methods
 
 ### c02
 
@@ -52,17 +48,24 @@ being one digit) are equal, greater than, or less than each other.
 
 ### c03
 
-- Explore the different concatenation functions.
-- I still don't quite understand their existence.
-    strcat: unbounded destination assumption;
-    strncat: bounded source contribution, but not destination capacity;
-    strlcat: destination capacity is explicitly supplied and truncation is detectable.
+- Explore the different concatenation functions
+- I still don't quite understand their existence
+    strcat: unbounded destination assumption
+    strncat: bounded source contribution, but not destination capacity
+    strlcat: destination capacity is explicitly supplied and truncation is detectable
+
+### c05
+
+- Implement a stack
+- Explore backtracking
+- Implement n-queens instead of ten-queens
+- Implement a n-queens iteratively using a custom stack, instead of recursion
 
 ### Extra
 
-- Explore more how make, gcc, ld, and libraries work.
-- How to debug stuff.
-- Exercises with int arrays [I've doing just char arrays and cstrings].
+- Explore more how make, gcc, ld, and libraries work
+- How to debug stuff
+- Exercises with int arrays [I've doing just char arrays and cstrings]
 
 ### Some mini-projects ideas:
 - stack-based simple virtual machine
