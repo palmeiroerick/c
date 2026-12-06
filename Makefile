@@ -18,7 +18,9 @@ c04 =	r_strlen r_putstr r_putnbr r_atoi r_putnbr_b r_atoi_b
 
 c05 =	fatorial power fibonacci sqrt is_prime next_prime ten_queens
 
-.PHONY: $(c00) $(c01) $(c02) $(c03) $(c04) $(c05) clean
+c06 =	print_program_name
+
+.PHONY: $(c00) $(c01) $(c02) $(c03) $(c04) $(c05) $(c06) clean
 
 LIB = build/lib/libc.a
 
@@ -64,6 +66,13 @@ $(c05): %: $(BUILD)/src/c05/%
 	./$<
 
 $(BUILD)/src/c05/%: src/c05/%.c $(LIB)
+	mkdir -p $(@D)
+	$(CC) $(CFLAGS) -Ilib $< $(LIB) -o $@
+
+$(c06): %: $(BUILD)/src/c06/%
+	./$<
+
+$(BUILD)/src/c06/%: src/c06/%.c $(LIB)
 	mkdir -p $(@D)
 	$(CC) $(CFLAGS) -Ilib $< $(LIB) -o $@
 
