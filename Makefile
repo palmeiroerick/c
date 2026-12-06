@@ -16,13 +16,9 @@ c03 =	c_strcmp c_strncmp c_strcat c_strncat c_strstr c_strlcat
 
 c04 =	r_strlen r_putstr r_putnbr r_atoi r_putnbr_b r_atoi_b
 
-r04 =	r_putnbr-rs 
-
 c05 =	fatorial power fibonacci sqrt is_prime next_prime ten_queens
 
-c_itoa = itoa itoa2 itoa3 
-
-.PHONY: $(c00) $(c01) $(c02) $(c03) $(c04) $(r04) $(c_itoa) clean
+.PHONY: $(c00) $(c01) $(c02) $(c03) $(c04) $(c05) clean
 
 LIB = build/lib/libc.a
 
@@ -64,39 +60,12 @@ $(BUILD)/src/c04/%: src/c04/%.c $(LIB)
 	mkdir -p $(@D)
 	$(CC) $(CFLAGS) -Ilib $< $(LIB) -o $@
 
-$(r04): %: $(BUILD)/src/c04/%
-	./$<
-
-RUST_SOURCES = $(patsubst %-rs,%,$(r04))
-
-$(addprefix $(BUILD)/src/c04/,$(r04)): $(BUILD)/src/c04/%-rs: src/c04/%.rs
-	mkdir -p $(@D)
-	rustc $< -o $@
-
 $(c05): %: $(BUILD)/src/c05/%
 	./$<
 
 $(BUILD)/src/c05/%: src/c05/%.c $(LIB)
 	mkdir -p $(@D)
 	$(CC) $(CFLAGS) -Ilib $< $(LIB) -o $@
-
-$(c_itoa): %: $(BUILD)/extra/itoa/%
-	./$<
-
-$(BUILD)/extra/itoa/%: extra/itoa/%.c $(LIB)
-	mkdir -p $(@D)
-	$(CC) $(CFLAGS) $< $(LIB) -o $@
-
-os00 =	hello_process hello_wait fork_counter grandchild
-
-.PHONY: $(os00)
-
-$(os00): %: $(BUILD)/os/os00/%
-	./$<
-
-$(BUILD)/os/os00/%: os/os00/%.c
-	mkdir -p $(@D)
-	$(CC) $(CFLAGS) $< -o $@
 
 clean:
 	rm -rf $(BUILD)
