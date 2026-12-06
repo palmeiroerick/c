@@ -18,7 +18,7 @@ c04 =	r_strlen r_putstr r_putnbr r_atoi r_putnbr_b r_atoi_b
 
 c05 =	fatorial power fibonacci sqrt is_prime next_prime ten_queens
 
-c06 =	print_program_name
+c06 =	print_program_name print_params
 
 .PHONY: $(c00) $(c01) $(c02) $(c03) $(c04) $(c05) $(c06) clean
 
