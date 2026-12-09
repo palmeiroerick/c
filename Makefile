@@ -20,12 +20,14 @@ c05 =	fatorial power fibonacci sqrt is_prime next_prime ten_queens
 
 c06 =	print_program_name print_params rev_params sort_params
 
+c07 =	r_strdup
+
 LIB = build/lib/libc.a
 
 $(LIB):
 	$(MAKE) -C lib
 
-EXERCISES = c00 c01 c02 c03 c04 c05 c06
+EXERCISES = c00 c01 c02 c03 c04 c05 c06 c07
 
 define EXERCISE_RULES
 .PHONY: $($(1))
