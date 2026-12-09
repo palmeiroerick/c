@@ -31,7 +31,7 @@ define EXERCISE_RULES
 .PHONY: $($(1))
 
 $($(1)): %: $(BUILD)/src/$(1)/%
-	./$$<
+	./$$< $(ARGS)
 
 $(BUILD)/src/$(1)/%: src/$(1)/%.c $(LIB)
 	mkdir -p $$(@D)
