@@ -20,61 +20,27 @@ c05 =	fatorial power fibonacci sqrt is_prime next_prime ten_queens
 
 c06 =	print_program_name print_params rev_params sort_params
 
-.PHONY: $(c00) $(c01) $(c02) $(c03) $(c04) $(c05) $(c06) clean
-
 LIB = build/lib/libc.a
 
 $(LIB):
 	$(MAKE) -C lib
 
-$(c00): %: $(BUILD)/src/c00/%
-	./$<
+EXERCISES = c00 c01 c02 c03 c04 c05 c06
 
-$(BUILD)/src/c00/%: src/c00/%.c $(LIB)
-	mkdir -p $(@D)
-	$(CC) $(CFLAGS) -Ilib $< $(LIB) -o $@
+define EXERCISE_RULES
+.PHONY: $($(1))
 
-$(c01): %: $(BUILD)/src/c01/%
-	./$<
+$($(1)): %: $(BUILD)/src/$(1)/%
+	./$$<
 
-$(BUILD)/src/c01/%: src/c01/%.c $(LIB)
-	mkdir -p $(@D)
-	$(CC) $(CFLAGS) -Ilib $^ -o $@
+$(BUILD)/src/$(1)/%: src/$(1)/%.c $(LIB)
+	mkdir -p $$(@D)
+	$$(CC) $$(CFLAGS) -Ilib $$< $$(LIB) -o $$@
+endef
 
-$(c02): %: $(BUILD)/src/c02/%
-	./$<
+$(foreach ex,$(EXERCISES),$(eval $(call EXERCISE_RULES,$(ex))))
 
-$(BUILD)/src/c02/%: src/c02/%.c $(LIB)
-	mkdir -p $(@D)
-	$(CC) $(CFLAGS) -Ilib $^ -o $@
-
-$(c03): %: $(BUILD)/src/c03/%
-	./$<
-
-$(BUILD)/src/c03/%: src/c03/%.c $(LIB)
-	mkdir -p $(@D)
-	$(CC) $(CFLAGS) -Ilib $^ -o $@
-
-$(c04): %: $(BUILD)/src/c04/%
-	./$<
-
-$(BUILD)/src/c04/%: src/c04/%.c $(LIB)
-	mkdir -p $(@D)
-	$(CC) $(CFLAGS) -Ilib $< $(LIB) -o $@
-
-$(c05): %: $(BUILD)/src/c05/%
-	./$<
-
-$(BUILD)/src/c05/%: src/c05/%.c $(LIB)
-	mkdir -p $(@D)
-	$(CC) $(CFLAGS) -Ilib $< $(LIB) -o $@
-
-$(c06): %: $(BUILD)/src/c06/%
-	./$<
-
-$(BUILD)/src/c06/%: src/c06/%.c $(LIB)
-	mkdir -p $(@D)
-	$(CC) $(CFLAGS) -Ilib $< $(LIB) -o $@
+.PHONY: clean
 
 clean:
 	rm -rf $(BUILD)
