@@ -1,10 +1,5 @@
 #include <unistd.h>
 
-// int next_comb(int comb) {
-//     comb++;
-//     return comb;
-// }
-
 void print_comb(int comb, const int n) {
     char str[n];
     int i = 0;
@@ -19,6 +14,8 @@ void print_comb(int comb, const int n) {
         str[i] = '0';
         i++;
     }
+
+    i--;
 
     while (i >= 0) {
         write(1, &str[i], 1);
@@ -235,15 +232,14 @@ void combn(const int n) {
 }
 
 int main(void) {
+    combn(2);
+    write(1, "\n", 1);
     combn(3);
-    // write(1, "\n", 1);
-    // combn(2);
-    // write(1, "\n", 1);
-    // combn(3);
-    // write(1, "\n", 1);
-    // combn(4);
-    // write(1, "\n", 1);
-    // combn(8);
-    // combn(9);
+    write(1, "\n", 1);
+    combn(4);
+    write(1, "\n", 1);
+    combn(8);
+    write(1, "\n", 1);
+    combn(9);
     return 0;
 }

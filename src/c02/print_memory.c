@@ -1,5 +1,5 @@
+#include <stdint.h>
 #include "libc.h"
-#include "stdint.h"
 
 // Maybe I should maintaing this code as it is right now.
 // Even with the `column < size` bug. This can be a good
@@ -30,8 +30,8 @@ const char g_hex_digits[16] = {
 // So I don't need to reverse them.
 // I still don't understand c indexing boundiaries.
 void print_address(unsigned char *byte) {
-    int size = sizeof(byte);
-    char output[size];
+    int size = sizeof(uintptr_t) * 2;
+    char output[size + 1];
 
     const uintptr_t address = (uintptr_t)byte;
     uintptr_t high_nibble = address / 16;
@@ -41,18 +41,14 @@ void print_address(unsigned char *byte) {
     // Is it possible to generate the output string in the
     // proper order without needing to reverse it?
     int i = 1;
-    while (i < size * 2) {
+    while (i < size) {
         low_nibble = high_nibble % 16;
         high_nibble = high_nibble / 16;
         output[i] = g_hex_digits[low_nibble];
         i++;
     }
 
-    // c_putstr(output);
-
-    // i = size - 1 did not work but size * 2 -1 did.
-    // what is happening? Is size 8 not 16?
-    i = size * 2 - 1;
+    i--;
     while (i >= 0) {
         c_putchar(output[i]);
         i--;
@@ -64,7 +60,7 @@ void print_address(unsigned char *byte) {
 // digits. So we don't need to loop or to reverse it.
 // This is a good function? As far as I understand—and assuming c_putchar
 // works—it will always produce the correct output. But again, This is a
-// good function. Having an `itoa()` that supports other numerical bases
+// good function? Having an `itoa()` that supports other numerical bases
 // and casting the byte to a int would be better? Because, this would
 // remove the duplicated hexadecimal convertion logic.
 void print_byte_hex(unsigned char byte) {
@@ -110,17 +106,18 @@ void *print_memory(void *address, size_t size) {
         // But for every data with more that 1 line, this size will
         // always be more or equal 16. Therefore `column < size` will
         // always be true, never preventing iteration on invalid indexes.
-        while (column < columns && column < size) {
-            size_t index = line * columns + column;
+        size_t index = line * columns + column;
+        while (column < columns && index < size) {
             print_byte_hex(data[index]);
             if (column % 2 == 1) c_putchar(' ');
             column++;
+            index++;
         }
 
         column = 0;
 
-        while (column < columns && column < size) {
-            size_t index = line * columns + column;
+        index = line * columns + column;
+        while (column < columns && index < size) {
             if (is_print(data[index])) {
                 c_putchar((char)data[index]);
             }
@@ -128,6 +125,7 @@ void *print_memory(void *address, size_t size) {
                 c_putchar('.');
             }
             column++;
+            index++;
         }
         c_putchar('\n');
         column = 0;

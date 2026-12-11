@@ -1,5 +1,5 @@
 CC = cc
-CFLAGS = -Wall -Wextra -Werror
+CFLAGS = -Wall -Wextra -Werror -fsanitize=address,undefined
 BUILD = build
 
 c00 =	c_putchar alphabet letters numbers is_negative \
@@ -30,10 +30,12 @@ $(LIB):
 EXERCISES = c00 c01 c02 c03 c04 c05 c06 c07
 
 define EXERCISE_RULES
-.PHONY: $($(1))
+.PHONY: $($(1)) build-$(1)
 
 $($(1)): %: $(BUILD)/src/$(1)/%
 	./$$< $(ARGS)
+
+build-$(1): $(addprefix $(BUILD)/src/$(1)/,$($(1)))
 
 $(BUILD)/src/$(1)/%: src/$(1)/%.c $(LIB)
 	mkdir -p $$(@D)
@@ -42,7 +44,9 @@ endef
 
 $(foreach ex,$(EXERCISES),$(eval $(call EXERCISE_RULES,$(ex))))
 
-.PHONY: clean
+.PHONY: clean all
+
+all: $(foreach ex,$(EXERCISES),build-$(ex))
 
 clean:
 	rm -rf $(BUILD)

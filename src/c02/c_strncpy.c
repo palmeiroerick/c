@@ -6,9 +6,9 @@ void putstrmem(char *str) {
         '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'
     };
 
-    int size = sizeof(str);
+    int size = sizeof(uintptr_t) * 2;
 
-    char address_str[size + 2];
+    char address_str[size + 3];
     address_str[0] = '0';
     address_str[1] = 'x';
 
@@ -20,13 +20,15 @@ void putstrmem(char *str) {
     low_nibble = address % 16;
     address_str[2] = digits[low_nibble];
 
-    int i = 1;
-    while (i < size * 2) {
+    int i = 2;
+    while (i < size + 2) {
         low_nibble = high_nibble % 16;
         high_nibble = high_nibble / 16;
-        address_str[i+2] = digits[low_nibble];
+        address_str[i] = digits[low_nibble];
         i++;
     }
+
+    address_str[i] = '\0';
 
     c_putstr(address_str);
     c_putstr(" -> ");
@@ -57,7 +59,6 @@ int main(void) {
     char copy[10];
 
     c_strncpy(copy, hello, 10);
-    putstrmem(hello);
     putstrmem(copy);
     return 0;
 }
