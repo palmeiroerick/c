@@ -9,3 +9,7 @@ int is_lower(const char *str) {
 
     return 1;
 }
+
+int main(void) {
+    return 0;
+}
