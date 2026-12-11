@@ -10,6 +10,10 @@ int *range(int min, int max) {
 
     int *r = malloc(sizeof(int) * len);
 
+    if (*r == NULL) {
+        return NULL;
+    }
+
     int *ptr = r;
     while (min < max) *ptr++ = min++;
 
@@ -28,6 +32,8 @@ int main(void) {
         printf("%i ", r[i]);
         i++;
     }
+
+    free(r);
 
     return 0;
 }
