@@ -20,7 +20,7 @@ c05 =	fatorial power fibonacci sqrt is_prime next_prime ten_queens
 
 c06 =	print_program_name print_params rev_params sort_params
 
-c07 =	r_strdup range ultimate_range
+c07 =	r_strdup range ultimate_range strjoin
 
 LIB = build/lib/libc.a
 
